@@ -1,0 +1,31 @@
+Capítulo 2. Recolección y preparación de datos
+
+2.1. Fuente y obtención del conjunto de datos
+
+2.2. Descripción de las variables disponibles
+
+2.3. Estructura longitudinal y unidad de análisis
+
+2.4. Comprobación de la calidad y limpieza de los datos
+
+2.5. Organización y transformación de los datos
+
+2.6. Consideraciones sobre las variables clínicas
+
+2.7. Resultado final de la preparación
+
+Capítulo 3. Análisis Exploratorio de Datos (EDA)
+
+3.1. Caracterización general del conjunto de datos
+
+3.2. Análisis univariante de los biomarcadores vocales
+
+3.3. Variabilidad interindividual e intraindividual
+
+3.4. Análisis de la evolución temporal
+
+3.5. Análisis de correlaciones entre biomarcadores
+
+3.6. Relación entre biomarcadores vocales y puntuaciones UPDRS
+
+3.7. Implicaciones del análisis exploratorio para el diseño de los modelos
