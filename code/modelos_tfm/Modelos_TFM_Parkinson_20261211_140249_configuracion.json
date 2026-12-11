@@ -1,0 +1,4772 @@
+{
+  "formato": "TFM_Parkinson_modelos_y_configuracion",
+  "version_formato": 1,
+  "fecha_guardado_utc": "2026-12-11T13:02:49.993442+00:00",
+  "configuracion_experimento": {
+    "n_basal": 10,
+    "variables_acusticas": [
+      "Jitter(%)",
+      "Jitter(Abs)",
+      "Jitter:RAP",
+      "Jitter:PPQ5",
+      "Shimmer",
+      "Shimmer(dB)",
+      "Shimmer:APQ3",
+      "Shimmer:APQ5",
+      "Shimmer:APQ11",
+      "NHR",
+      "HNR",
+      "RPDE",
+      "DFA",
+      "PPE"
+    ],
+    "n_componentes": [
+      2,
+      3,
+      4
+    ],
+    "umbrales_estadisticos": [
+      2.0,
+      2.5,
+      3.0,
+      3.5
+    ],
+    "n_estimators_isolation_forest": 200,
+    "n_estimators_m3": 100,
+    "semillas_m3": [
+      42,
+      101,
+      202
+    ],
+    "variables_m3_excluidas_por_redundancia": [
+      "Jitter:DDP",
+      "Shimmer:DDA"
+    ],
+    "variables_m3_utilizadas": [
+      "Jitter(%)",
+      "Jitter(Abs)",
+      "Jitter:RAP",
+      "Jitter:PPQ5",
+      "Shimmer",
+      "Shimmer(dB)",
+      "Shimmer:APQ3",
+      "Shimmer:APQ5",
+      "Shimmer:APQ11",
+      "NHR",
+      "HNR",
+      "RPDE",
+      "DFA",
+      "PPE"
+    ],
+    "calibracion_comparable": "10-fold leave-one-baseline-session-out; M1 calibración global OOF (420 scores), M2 y M3 calibración individual (10 scores por paciente)",
+    "alpha_operativo": 0.1,
+    "panel_comun": [
+      "Jitter(%)",
+      "Jitter(Abs)",
+      "Jitter:RAP",
+      "Jitter:PPQ5",
+      "Shimmer",
+      "Shimmer(dB)",
+      "Shimmer:APQ3",
+      "Shimmer:APQ5",
+      "Shimmer:APQ11",
+      "NHR",
+      "HNR",
+      "RPDE",
+      "DFA",
+      "PPE"
+    ],
+    "variables_excluidas_por_redundancia": [
+      "Jitter:DDP",
+      "Shimmer:DDA"
+    ],
+    "calibracion_m3_semillas_por_componentes": {
+      "3": [
+        42
+      ]
+    },
+    "random_state": 42,
+    "id_col": "subject#",
+    "time_col": "dia_seguimiento",
+    "unidad_analisis": "paciente-dia",
+    "modelos_incluidos": [
+      "M1_estadistico_poblacional",
+      "M1_IF_sin_PCA",
+      "M1_IF_con_PCA",
+      "M2_estadistico_personalizado",
+      "M3_PCA_IF_individual",
+      "M3_control_IF_global_PCA"
+    ]
+  },
+  "datos": {
+    "unidad_analisis": "paciente-dia",
+    "n_pacientes": 42,
+    "n_observaciones_totales": 990,
+    "n_observaciones_basales": 420,
+    "n_observaciones_evaluacion": 570,
+    "min_jornadas_por_paciente": 17,
+    "mediana_jornadas_por_paciente": 24.0,
+    "max_jornadas_por_paciente": 28,
+    "columnas_hash": [
+      "subject#",
+      "dia_seguimiento",
+      "Jitter(%)",
+      "Jitter(Abs)",
+      "Jitter:RAP",
+      "Jitter:PPQ5",
+      "Shimmer",
+      "Shimmer(dB)",
+      "Shimmer:APQ3",
+      "Shimmer:APQ5",
+      "Shimmer:APQ11",
+      "NHR",
+      "HNR",
+      "RPDE",
+      "DFA",
+      "PPE",
+      "n_mediciones"
+    ],
+    "sha256_datos_ordenados": "3ff61277b685af747e7b6ccc821ca0b6980a41590c228b58543ea75954865d88"
+  },
+  "hiperparametros_y_modelos_ajustados": {
+    "M1_IF_sin_PCA": {
+      "tipo": "IsolationForest poblacional sobre variables originales",
+      "variables_entrada": [
+        "Jitter(%)",
+        "Jitter(Abs)",
+        "Jitter:RAP",
+        "Jitter:PPQ5",
+        "Shimmer",
+        "Shimmer(dB)",
+        "Shimmer:APQ3",
+        "Shimmer:APQ5",
+        "Shimmer:APQ11",
+        "NHR",
+        "HNR",
+        "RPDE",
+        "DFA",
+        "PPE"
+      ],
+      "n_observaciones_entrenamiento": 420,
+      "isolation_forest": {
+        "clase": "IsolationForest",
+        "parametros_configurados": {
+          "bootstrap": false,
+          "contamination": "auto",
+          "max_features": 1.0,
+          "max_samples": "auto",
+          "n_estimators": 200,
+          "n_jobs": 1,
+          "random_state": 42,
+          "verbose": 0,
+          "warm_start": false
+        },
+        "n_features_in": 14,
+        "max_samples_": 256,
+        "offset_": -0.5
+      }
+    },
+    "M1_IF_con_PCA": {
+      "tipo": "RobustScaler + PCA + IsolationForest poblacional",
+      "variables_originales": [
+        "Jitter(%)",
+        "Jitter(Abs)",
+        "Jitter:RAP",
+        "Jitter:PPQ5",
+        "Shimmer",
+        "Shimmer(dB)",
+        "Shimmer:APQ3",
+        "Shimmer:APQ5",
+        "Shimmer:APQ11",
+        "NHR",
+        "HNR",
+        "RPDE",
+        "DFA",
+        "PPE"
+      ],
+      "variables_utilizadas_por_PCA": [
+        "Jitter(%)",
+        "Jitter(Abs)",
+        "Jitter:RAP",
+        "Jitter:PPQ5",
+        "Shimmer",
+        "Shimmer(dB)",
+        "Shimmer:APQ3",
+        "Shimmer:APQ5",
+        "Shimmer:APQ11",
+        "NHR",
+        "HNR",
+        "RPDE",
+        "DFA",
+        "PPE"
+      ],
+      "robust_scaler": {
+        "copy": true,
+        "quantile_range": [
+          25.0,
+          75.0
+        ],
+        "unit_variance": false,
+        "with_centering": true,
+        "with_scaling": true
+      },
+      "configuraciones_por_componentes": {
+        "2": {
+          "pca": {
+            "clase": "PCA",
+            "parametros_configurados": {
+              "copy": true,
+              "iterated_power": "auto",
+              "n_components": 2,
+              "n_oversamples": 10,
+              "power_iteration_normalizer": "auto",
+              "random_state": null,
+              "svd_solver": "full",
+              "tol": 0.0,
+              "whiten": false
+            },
+            "n_features_in": 14,
+            "n_components_": 2,
+            "explained_variance_ratio": [
+              0.8126644463501859,
+              0.09910887934629277
+            ],
+            "varianza_explicada_total": 0.9117733256964786
+          },
+          "isolation_forest": {
+            "clase": "IsolationForest",
+            "parametros_configurados": {
+              "bootstrap": false,
+              "contamination": "auto",
+              "max_features": 1.0,
+              "max_samples": "auto",
+              "n_estimators": 200,
+              "n_jobs": 1,
+              "random_state": 42,
+              "verbose": 0,
+              "warm_start": false
+            },
+            "n_features_in": 2,
+            "max_samples_": 256,
+            "offset_": -0.5
+          },
+          "n_observaciones_entrenamiento": 420
+        },
+        "3": {
+          "pca": {
+            "clase": "PCA",
+            "parametros_configurados": {
+              "copy": true,
+              "iterated_power": "auto",
+              "n_components": 3,
+              "n_oversamples": 10,
+              "power_iteration_normalizer": "auto",
+              "random_state": null,
+              "svd_solver": "full",
+              "tol": 0.0,
+              "whiten": false
+            },
+            "n_features_in": 14,
+            "n_components_": 3,
+            "explained_variance_ratio": [
+              0.8126644463501859,
+              0.09910887934629277,
+              0.04030137783768645
+            ],
+            "varianza_explicada_total": 0.952074703534165
+          },
+          "isolation_forest": {
+            "clase": "IsolationForest",
+            "parametros_configurados": {
+              "bootstrap": false,
+              "contamination": "auto",
+              "max_features": 1.0,
+              "max_samples": "auto",
+              "n_estimators": 200,
+              "n_jobs": 1,
+              "random_state": 42,
+              "verbose": 0,
+              "warm_start": false
+            },
+            "n_features_in": 3,
+            "max_samples_": 256,
+            "offset_": -0.5
+          },
+          "n_observaciones_entrenamiento": 420
+        },
+        "4": {
+          "pca": {
+            "clase": "PCA",
+            "parametros_configurados": {
+              "copy": true,
+              "iterated_power": "auto",
+              "n_components": 4,
+              "n_oversamples": 10,
+              "power_iteration_normalizer": "auto",
+              "random_state": null,
+              "svd_solver": "full",
+              "tol": 0.0,
+              "whiten": false
+            },
+            "n_features_in": 14,
+            "n_components_": 4,
+            "explained_variance_ratio": [
+              0.8126644463501859,
+              0.09910887934629277,
+              0.04030137783768645,
+              0.021999194017924092
+            ],
+            "varianza_explicada_total": 0.9740738975520891
+          },
+          "isolation_forest": {
+            "clase": "IsolationForest",
+            "parametros_configurados": {
+              "bootstrap": false,
+              "contamination": "auto",
+              "max_features": 1.0,
+              "max_samples": "auto",
+              "n_estimators": 200,
+              "n_jobs": 1,
+              "random_state": 42,
+              "verbose": 0,
+              "warm_start": false
+            },
+            "n_features_in": 4,
+            "max_samples_": 256,
+            "offset_": -0.5
+          },
+          "n_observaciones_entrenamiento": 420
+        }
+      }
+    },
+    "M3_PCA_IF_individual": {
+      "tipo": "Normalización individual + PCA compartida + IsolationForest por paciente",
+      "variables_originales": [
+        "Jitter(%)",
+        "Jitter(Abs)",
+        "Jitter:RAP",
+        "Jitter:PPQ5",
+        "Shimmer",
+        "Shimmer(dB)",
+        "Shimmer:APQ3",
+        "Shimmer:APQ5",
+        "Shimmer:APQ11",
+        "NHR",
+        "HNR",
+        "RPDE",
+        "DFA",
+        "PPE"
+      ],
+      "variables_utilizadas": [
+        "Jitter(%)",
+        "Jitter(Abs)",
+        "Jitter:RAP",
+        "Jitter:PPQ5",
+        "Shimmer",
+        "Shimmer(dB)",
+        "Shimmer:APQ3",
+        "Shimmer:APQ5",
+        "Shimmer:APQ11",
+        "NHR",
+        "HNR",
+        "RPDE",
+        "DFA",
+        "PPE"
+      ],
+      "variables_excluidas": [
+        "Jitter:DDP",
+        "Shimmer:DDA"
+      ],
+      "n_estimators": 100,
+      "semillas": [
+        42,
+        101,
+        202
+      ],
+      "umbrales_calibrados": [
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.6265248478836223,
+          "q95": 0.6330912057899553,
+          "q975": 0.6363743847431218,
+          "subject#": 1.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5366848955447404,
+          "q95": 0.5693470645897519,
+          "q975": 0.5856781491122578,
+          "subject#": 2.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5681061337407786,
+          "q95": 0.5698333464171748,
+          "q975": 0.5706969527553728,
+          "subject#": 3.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5246175927522561,
+          "q95": 0.5421984203281514,
+          "q975": 0.5509888341160992,
+          "subject#": 4.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.570678547023442,
+          "q95": 0.571152638326259,
+          "q975": 0.5713896839776674,
+          "subject#": 5.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5566697272349869,
+          "q95": 0.5600234711579738,
+          "q975": 0.5617003431194674,
+          "subject#": 6.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.526279429570421,
+          "q95": 0.5505554552848458,
+          "q975": 0.5626934681420585,
+          "subject#": 7.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5622656754436333,
+          "q95": 0.5700805147682552,
+          "q975": 0.5739879344305662,
+          "subject#": 8.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5536903032247444,
+          "q95": 0.5718860128388445,
+          "q975": 0.5809838676458946,
+          "subject#": 9.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5453737292605881,
+          "q95": 0.5481735072213728,
+          "q975": 0.549573396201765,
+          "subject#": 10.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.574545554311864,
+          "q95": 0.5844291451767036,
+          "q975": 0.5893709406091234,
+          "subject#": 11.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5609562811305878,
+          "q95": 0.5701566731646497,
+          "q975": 0.5747568691816806,
+          "subject#": 12.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.606489054945645,
+          "q95": 0.6274360089695098,
+          "q975": 0.6379094859814423,
+          "subject#": 13.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5635060137606339,
+          "q95": 0.5824254912485919,
+          "q975": 0.5918852299925709,
+          "subject#": 14.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5480669865141053,
+          "q95": 0.551531996826102,
+          "q975": 0.5532645019821003,
+          "subject#": 15.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5840314949037525,
+          "q95": 0.599492792625071,
+          "q975": 0.6072234414857304,
+          "subject#": 16.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5776491301191847,
+          "q95": 0.578053310242545,
+          "q975": 0.5782554003042252,
+          "subject#": 17.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.555387582400334,
+          "q95": 0.5574417721174998,
+          "q975": 0.5584688669760826,
+          "subject#": 18.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.6206469373908382,
+          "q95": 0.6365221699058945,
+          "q975": 0.6444597861634227,
+          "subject#": 19.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5836751232551488,
+          "q95": 0.5883423729227589,
+          "q975": 0.5906759977565641,
+          "subject#": 20.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5595094854882179,
+          "q95": 0.5736069853509604,
+          "q975": 0.5806557352823317,
+          "subject#": 21.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.7083382823902996,
+          "q95": 0.7152719280864966,
+          "q975": 0.7187387509345952,
+          "subject#": 22.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5657293064356844,
+          "q95": 0.5692720630277793,
+          "q975": 0.5710434413238268,
+          "subject#": 23.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5724451887801529,
+          "q95": 0.6022559113493382,
+          "q975": 0.617161272633931,
+          "subject#": 24.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5889627874297881,
+          "q95": 0.6019584388880889,
+          "q975": 0.6084562646172393,
+          "subject#": 25.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.58346095984942,
+          "q95": 0.5895566032573892,
+          "q975": 0.5926044249613738,
+          "subject#": 26.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5326400457893836,
+          "q95": 0.5399685150059671,
+          "q975": 0.5436327496142589,
+          "subject#": 27.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5907748056831691,
+          "q95": 0.5998651062191059,
+          "q975": 0.6044102564870744,
+          "subject#": 28.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.6094260365964963,
+          "q95": 0.6180227911645938,
+          "q975": 0.6223211684486426,
+          "subject#": 29.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5530263281904243,
+          "q95": 0.5896955724244775,
+          "q975": 0.6080301945415042,
+          "subject#": 30.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5532855291989598,
+          "q95": 0.5581023984535798,
+          "q975": 0.5605108330808899,
+          "subject#": 31.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5755179950419502,
+          "q95": 0.5775553361376083,
+          "q975": 0.5785740066854373,
+          "subject#": 32.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.6082594910578661,
+          "q95": 0.6116067907021279,
+          "q975": 0.6132804405242588,
+          "subject#": 33.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5941283824685675,
+          "q95": 0.600822014580521,
+          "q975": 0.6041688306364978,
+          "subject#": 34.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5495184693722581,
+          "q95": 0.5524955154343286,
+          "q975": 0.5539840384653639,
+          "subject#": 35.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5418246789219282,
+          "q95": 0.5479470631942084,
+          "q975": 0.5510082553303485,
+          "subject#": 36.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5662385084327043,
+          "q95": 0.6015111831292457,
+          "q975": 0.6191475204775164,
+          "subject#": 37.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5893238164022402,
+          "q95": 0.604397849718793,
+          "q975": 0.6119348663770694,
+          "subject#": 38.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5752881876200631,
+          "q95": 0.5837579584348731,
+          "q975": 0.587992843842278,
+          "subject#": 39.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5732131457892481,
+          "q95": 0.5843460918161066,
+          "q975": 0.589912564829536,
+          "subject#": 40.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5789871595948972,
+          "q95": 0.601704178837008,
+          "q975": 0.6130626884580636,
+          "subject#": 41.0
+        },
+        {
+          "modelo": "M3_IF_individual_PCA",
+          "n_componentes": 3.0,
+          "seed": 42.0,
+          "nivel_calibracion": "individual",
+          "n_scores_calibracion": 10,
+          "q90": 0.5484940154489866,
+          "q95": 0.568145995908556,
+          "q975": 0.5779719861383408,
+          "subject#": 42.0
+        }
+      ],
+      "configuraciones_por_componentes": {
+        "2": {
+          "pca_compartida": {
+            "clase": "PCA",
+            "parametros_configurados": {
+              "copy": true,
+              "iterated_power": "auto",
+              "n_components": 2,
+              "n_oversamples": 10,
+              "power_iteration_normalizer": "auto",
+              "random_state": null,
+              "svd_solver": "full",
+              "tol": 0.0,
+              "whiten": false
+            },
+            "n_features_in": 14,
+            "n_components_": 2,
+            "explained_variance_ratio": [
+              0.7523604090328516,
+              0.08081963723873734
+            ],
+            "varianza_explicada_total": 0.8331800462715889
+          },
+          "standard_scaler": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          },
+          "n_detectores_individuales_entrenados": 42,
+          "semillas_evaluadas": [
+            42
+          ],
+          "detectores_por_semilla": {
+            "42": {
+              "1": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "2": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "3": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "4": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "5": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "6": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "7": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "8": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "9": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "10": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "11": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "12": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "13": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "14": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "15": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "16": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "17": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "18": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "19": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "20": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "21": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "22": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "23": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "24": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "25": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "26": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "27": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "28": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "29": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "30": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "31": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "32": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "33": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "34": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "35": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "36": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "37": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "38": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "39": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "40": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "41": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "42": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 2,
+                "max_samples_": 10,
+                "offset_": -0.5
+              }
+            }
+          },
+          "n_observaciones_basales_por_paciente": 10,
+          "n_estimators": 100
+        },
+        "3": {
+          "pca_compartida": {
+            "clase": "PCA",
+            "parametros_configurados": {
+              "copy": true,
+              "iterated_power": "auto",
+              "n_components": 3,
+              "n_oversamples": 10,
+              "power_iteration_normalizer": "auto",
+              "random_state": null,
+              "svd_solver": "full",
+              "tol": 0.0,
+              "whiten": false
+            },
+            "n_features_in": 14,
+            "n_components_": 3,
+            "explained_variance_ratio": [
+              0.7523604090328516,
+              0.08081963723873734,
+              0.0642378263541531
+            ],
+            "varianza_explicada_total": 0.897417872625742
+          },
+          "standard_scaler": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          },
+          "n_detectores_individuales_entrenados": 42,
+          "semillas_evaluadas": [
+            42,
+            101,
+            202
+          ],
+          "detectores_por_semilla": {
+            "42": {
+              "1": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "2": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "3": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "4": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "5": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "6": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "7": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "8": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "9": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "10": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "11": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "12": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "13": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "14": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "15": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "16": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "17": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "18": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "19": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "20": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "21": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "22": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "23": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "24": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "25": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "26": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "27": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "28": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "29": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "30": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "31": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "32": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "33": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "34": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "35": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "36": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "37": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "38": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "39": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "40": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "41": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "42": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              }
+            },
+            "101": {
+              "1": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "2": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "3": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "4": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "5": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "6": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "7": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "8": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "9": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "10": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "11": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "12": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "13": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "14": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "15": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "16": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "17": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "18": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "19": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "20": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "21": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "22": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "23": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "24": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "25": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "26": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "27": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "28": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "29": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "30": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "31": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "32": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "33": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "34": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "35": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "36": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "37": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "38": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "39": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "40": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "41": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "42": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 101,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              }
+            },
+            "202": {
+              "1": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "2": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "3": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "4": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "5": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "6": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "7": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "8": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "9": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "10": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "11": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "12": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "13": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "14": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "15": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "16": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "17": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "18": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "19": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "20": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "21": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "22": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "23": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "24": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "25": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "26": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "27": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "28": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "29": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "30": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "31": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "32": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "33": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "34": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "35": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "36": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "37": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "38": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "39": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "40": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "41": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "42": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 202,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 3,
+                "max_samples_": 10,
+                "offset_": -0.5
+              }
+            }
+          },
+          "n_observaciones_basales_por_paciente": 10,
+          "n_estimators": 100
+        },
+        "4": {
+          "pca_compartida": {
+            "clase": "PCA",
+            "parametros_configurados": {
+              "copy": true,
+              "iterated_power": "auto",
+              "n_components": 4,
+              "n_oversamples": 10,
+              "power_iteration_normalizer": "auto",
+              "random_state": null,
+              "svd_solver": "full",
+              "tol": 0.0,
+              "whiten": false
+            },
+            "n_features_in": 14,
+            "n_components_": 4,
+            "explained_variance_ratio": [
+              0.7523604090328516,
+              0.08081963723873734,
+              0.0642378263541531,
+              0.03497846523325871
+            ],
+            "varianza_explicada_total": 0.9323963378590008
+          },
+          "standard_scaler": {
+            "copy": true,
+            "with_mean": true,
+            "with_std": true
+          },
+          "n_detectores_individuales_entrenados": 42,
+          "semillas_evaluadas": [
+            42
+          ],
+          "detectores_por_semilla": {
+            "42": {
+              "1": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "2": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "3": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "4": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "5": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "6": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "7": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "8": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "9": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "10": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "11": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "12": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "13": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "14": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "15": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "16": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "17": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "18": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "19": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "20": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "21": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "22": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "23": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "24": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "25": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "26": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "27": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "28": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "29": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "30": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "31": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "32": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "33": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "34": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "35": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "36": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "37": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "38": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "39": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "40": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "41": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              },
+              "42": {
+                "clase": "IsolationForest",
+                "parametros_configurados": {
+                  "bootstrap": false,
+                  "contamination": "auto",
+                  "max_features": 1.0,
+                  "max_samples": "auto",
+                  "n_estimators": 100,
+                  "n_jobs": 1,
+                  "random_state": 42,
+                  "verbose": 0,
+                  "warm_start": false
+                },
+                "n_features_in": 4,
+                "max_samples_": 10,
+                "offset_": -0.5
+              }
+            }
+          },
+          "n_observaciones_basales_por_paciente": 10,
+          "n_estimators": 100
+        }
+      }
+    },
+    "M3_control_IF_global_PCA": {
+      "2": {
+        "pca": {
+          "clase": "PCA",
+          "parametros_configurados": {
+            "copy": true,
+            "iterated_power": "auto",
+            "n_components": 2,
+            "n_oversamples": 10,
+            "power_iteration_normalizer": "auto",
+            "random_state": null,
+            "svd_solver": "full",
+            "tol": 0.0,
+            "whiten": false
+          },
+          "n_features_in": 14,
+          "n_components_": 2,
+          "explained_variance_ratio": [
+            0.7523604090328516,
+            0.08081963723873734
+          ],
+          "varianza_explicada_total": 0.8331800462715889
+        },
+        "scaler": {
+          "copy": true,
+          "with_mean": true,
+          "with_std": true
+        },
+        "isolation_forest": {
+          "clase": "IsolationForest",
+          "parametros_configurados": {
+            "bootstrap": false,
+            "contamination": "auto",
+            "max_features": 1.0,
+            "max_samples": "auto",
+            "n_estimators": 100,
+            "n_jobs": 1,
+            "random_state": 42,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "n_features_in": 2,
+          "max_samples_": 256,
+          "offset_": -0.5
+        },
+        "variables_utilizadas": [
+          "Jitter(%)",
+          "Jitter(Abs)",
+          "Jitter:RAP",
+          "Jitter:PPQ5",
+          "Shimmer",
+          "Shimmer(dB)",
+          "Shimmer:APQ3",
+          "Shimmer:APQ5",
+          "Shimmer:APQ11",
+          "NHR",
+          "HNR",
+          "RPDE",
+          "DFA",
+          "PPE"
+        ]
+      },
+      "3": {
+        "pca": {
+          "clase": "PCA",
+          "parametros_configurados": {
+            "copy": true,
+            "iterated_power": "auto",
+            "n_components": 3,
+            "n_oversamples": 10,
+            "power_iteration_normalizer": "auto",
+            "random_state": null,
+            "svd_solver": "full",
+            "tol": 0.0,
+            "whiten": false
+          },
+          "n_features_in": 14,
+          "n_components_": 3,
+          "explained_variance_ratio": [
+            0.7523604090328516,
+            0.08081963723873734,
+            0.0642378263541531
+          ],
+          "varianza_explicada_total": 0.897417872625742
+        },
+        "scaler": {
+          "copy": true,
+          "with_mean": true,
+          "with_std": true
+        },
+        "isolation_forest": {
+          "clase": "IsolationForest",
+          "parametros_configurados": {
+            "bootstrap": false,
+            "contamination": "auto",
+            "max_features": 1.0,
+            "max_samples": "auto",
+            "n_estimators": 100,
+            "n_jobs": 1,
+            "random_state": 42,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "n_features_in": 3,
+          "max_samples_": 256,
+          "offset_": -0.5
+        },
+        "variables_utilizadas": [
+          "Jitter(%)",
+          "Jitter(Abs)",
+          "Jitter:RAP",
+          "Jitter:PPQ5",
+          "Shimmer",
+          "Shimmer(dB)",
+          "Shimmer:APQ3",
+          "Shimmer:APQ5",
+          "Shimmer:APQ11",
+          "NHR",
+          "HNR",
+          "RPDE",
+          "DFA",
+          "PPE"
+        ]
+      },
+      "4": {
+        "pca": {
+          "clase": "PCA",
+          "parametros_configurados": {
+            "copy": true,
+            "iterated_power": "auto",
+            "n_components": 4,
+            "n_oversamples": 10,
+            "power_iteration_normalizer": "auto",
+            "random_state": null,
+            "svd_solver": "full",
+            "tol": 0.0,
+            "whiten": false
+          },
+          "n_features_in": 14,
+          "n_components_": 4,
+          "explained_variance_ratio": [
+            0.7523604090328516,
+            0.08081963723873734,
+            0.0642378263541531,
+            0.03497846523325871
+          ],
+          "varianza_explicada_total": 0.9323963378590008
+        },
+        "scaler": {
+          "copy": true,
+          "with_mean": true,
+          "with_std": true
+        },
+        "isolation_forest": {
+          "clase": "IsolationForest",
+          "parametros_configurados": {
+            "bootstrap": false,
+            "contamination": "auto",
+            "max_features": 1.0,
+            "max_samples": "auto",
+            "n_estimators": 100,
+            "n_jobs": 1,
+            "random_state": 42,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "n_features_in": 4,
+          "max_samples_": 256,
+          "offset_": -0.5
+        },
+        "variables_utilizadas": [
+          "Jitter(%)",
+          "Jitter(Abs)",
+          "Jitter:RAP",
+          "Jitter:PPQ5",
+          "Shimmer",
+          "Shimmer(dB)",
+          "Shimmer:APQ3",
+          "Shimmer:APQ5",
+          "Shimmer:APQ11",
+          "NHR",
+          "HNR",
+          "RPDE",
+          "DFA",
+          "PPE"
+        ]
+      }
+    },
+    "M1_estadistico": {
+      "tipo": "Referencia estadística poblacional",
+      "estadisticos": [
+        "media",
+        "desviacion_tipica",
+        "mediana",
+        "MAD",
+        "IQR",
+        "Qn"
+      ],
+      "referencia": "resultados['m1_ref']"
+    },
+    "M2_estadistico_personalizado": {
+      "tipo": "Referencia estadística individual por paciente y biomarcador",
+      "jerarquia_escala": [
+        "MAD",
+        "IQR",
+        "Qn",
+        "escala_intraindividual_compartida_LOO",
+        "no_evaluable"
+      ],
+      "referencia": "resultados['m2_refs']"
+    }
+  },
+  "versiones_software": {
+    "python": "3.9.0",
+    "numpy": "1.24.4",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1",
+    "statsmodels": "0.14.6",
+    "joblib": "1.4.2"
+  },
+  "notas": [
+    "Las puntuaciones de anomalía no son etiquetas clínicas.",
+    "La PCA y los escaladores se ajustan solo con datos basales.",
+    "Los detectores M3 se entrenan con las observaciones basales de cada paciente.",
+    "La huella SHA-256 permite comprobar si se está utilizando el mismo conjunto de datos y orden de columnas."
+  ]
+}
